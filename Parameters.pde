@@ -26,6 +26,14 @@ int ENV_CHANGE_INTERVAL = 0;
 // Frame at which environment changes (Experiment setting)
 int ENV_CHANGE_FRAME = -1; 
 
+// ===== Environment Structure =====
+static final int ENV_UNIFORM    = 0; // Random/Uniform
+static final int ENV_SPLIT      = 1; // Left side dominant (Vertical Split)
+static final int ENV_STRIPED    = 2; // Vertical stripes dominant
+static final int ENV_BLOCKS     = 3; // 2x2 Checkerboard (Off-diagonal blocks)
+
+int ENV_STRUCTURE = ENV_STRIPED; 
+
 // ===== Display =====
 static final int DISPLAY_ALL = 0;
 static final int DISPLAY_GRAPHS_ONLY = 1;
@@ -36,7 +44,7 @@ int DISPLAY_MODE = DISPLAY_ALL;
 // ===== Logging =====
 final boolean LOGGING_ENABLED = true;
 final String LOG_FOLDER = "logs";
-String LOG_FILE_NAME = "simulation_data.csv"; // Appends timestamp if you prefer unique files
+String LOG_FILE_NAME = "simulation_data_striped.csv"; // Appends timestamp if you prefer unique files
 
 final float CELL_SIZE = 50;
 

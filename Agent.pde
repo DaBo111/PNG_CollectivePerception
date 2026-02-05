@@ -23,7 +23,8 @@ class Agent {
   }
 
   // ===== Movement =====
-  void move(ArrayList<Agent> agents, int currentFrame) {
+  // Updated to accept boundary dimensions explicitly to support varying scales in parallel tasks
+  void move(ArrayList<Agent> agents, int currentFrame, float worldWidth, float worldHeight) {
     // 1. Separation
     PVector separate = new PVector();
     int count = 0;
@@ -64,14 +65,14 @@ class Agent {
     PVector vel = PVector.fromAngle(heading).mult(MOVE_SPEED);
     pos.add(vel);
 
-    if (pos.x < 0 || pos.x > GRID_COLS * CELL_SIZE) {
-      pos.x = constrain(pos.x, 0, GRID_COLS * CELL_SIZE);
+    if (pos.x < 0 || pos.x > worldWidth) {
+      pos.x = constrain(pos.x, 0, worldWidth);
       vel.x *= -1;
       heading = vel.heading();
     }
     
-    if (pos.y < 0 || pos.y > GRID_ROWS * CELL_SIZE) {
-      pos.y = constrain(pos.y, 0, GRID_ROWS * CELL_SIZE);
+    if (pos.y < 0 || pos.y > worldHeight) {
+      pos.y = constrain(pos.y, 0, worldHeight);
       vel.y *= -1;
       heading = vel.heading();
     }
@@ -131,7 +132,7 @@ class Agent {
 
   // ===== Opinion Communication =====
 
-  void broadcastOpinion(ArrayList<Agent> agents) {
+  void broadcastOpinion(ArrayList<Agent> agents, int commMode) {
     int opinion = getOpinion();
     int content = -1;
     
@@ -146,7 +147,7 @@ class Agent {
         targetOpinion = 1 - opinion;
     }
 
-    if (COMM_MODE == MODE_PERFECT) {
+    if (commMode == MODE_PERFECT) {
       content = targetOpinion; 
     } else {
       content = getBestWord(targetOpinion); 
@@ -222,13 +223,13 @@ class Agent {
     }
   }
 
-  void processInbox(Environment env) {
+  void processInbox(Environment env, int commMode) {
     int sensed = env.sense(pos.x, pos.y);
 
     for (Message m : inbox) {
       if (m.type == Message.OPINION) {
         int inferredOp = -1;
-        if (COMM_MODE == MODE_PERFECT) {
+        if (commMode == MODE_PERFECT) {
            inferredOp = m.w0; // In Perfect mode, w0 is the opinion
         } else {
            inferredOp = inferOpinionFromWord(m.w0); // In PNG mode, w0 is a word

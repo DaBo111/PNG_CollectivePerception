@@ -176,7 +176,7 @@ class SimulationTask implements Runnable {
             for (Agent a : localAgents) {
                 int sensed = localEnv.sense(a.pos.x, a.pos.y);
                 a.updateQualityFromSensing(sensed);
-                a.move(localAgents, localSimFrame);
+                a.move(localAgents, localSimFrame, local_grid_w, local_grid_h);
             }
             
             // Comm - Broadcast
@@ -187,7 +187,7 @@ class SimulationTask implements Runnable {
                     a.broadcastPNG(localAgents);
                  }
                  if (Math.random() < PCOMM_PROB) {
-                    a.broadcastOpinion(localAgents);
+                    a.broadcastOpinion(localAgents, config.mode);
                  }
               }
             }
@@ -195,14 +195,12 @@ class SimulationTask implements Runnable {
             // Comm - Hearing
             if (config.mode != MODE_NONE) {
                for (Agent a : localAgents) {
-                  a.processInbox(localEnv);
+                  a.processInbox(localEnv, config.mode);
                }
             }
             
-            // Logging (Every 500 frames to match previous behavior logic)
-            // Or only specific frames? Previous code was logging every 1 frame, then flush 500.
-            // Let's log every 500 frames to save I/O contention in parallel mode
-            if (localSimFrame % 15 == 0) {
+            // Logging 
+            if (localSimFrame % 1 == 0) {
                logStats(config, f);
             }
         }
@@ -284,7 +282,21 @@ String getNextRunLabel() {
 }
 
 void initSimulation() {
-  // Legacy - unused in parallel mode
+  env = new Environment(GRID_COLS, GRID_ROWS, CELL_SIZE, DOMINANT_RATIO);
+  whiteDominant = true; 
+  currentSimFrame = 0;
+
+  int numDisruptors = int(NUM_AGENTS * DISRUPTOR_PROPORTION);
+  if (!DISRUPTOR_TYPE.equals("None") && DISRUPTOR_PROPORTION > 0 && numDisruptors == 0) {
+      numDisruptors = 1; 
+  }
+
+  agents.clear();
+  for (int i = 0; i < NUM_AGENTS; i++) {
+    boolean isDisruptor = i < numDisruptors;
+    // Use GRID dimension limits
+    agents.add(new Agent(random(GRID_COLS * CELL_SIZE), random(GRID_ROWS * CELL_SIZE), isDisruptor, currentSimFrame));
+  }
 }
 
 void setupLogging() {
@@ -349,7 +361,7 @@ void draw() {
           int sensed = env.sense(a.pos.x, a.pos.y);
           a.updateQualityFromSensing(sensed);
         }
-        a.move(agents, currentSimFrame);
+        a.move(agents, currentSimFrame, GRID_COLS * CELL_SIZE, GRID_ROWS * CELL_SIZE);
       }
     
       // 2. Communication - Broadcast
@@ -360,7 +372,7 @@ void draw() {
             a.broadcastPNG(agents);
           } 
           if (random(1) < PCOMM_PROB) {
-            a.broadcastOpinion(agents); 
+            a.broadcastOpinion(agents, COMM_MODE); 
           }
         }
       }
@@ -369,7 +381,7 @@ void draw() {
       if (COMM_MODE != MODE_NONE) {
         for (Agent a : agents) {
           if (a == null) continue;
-          if (env != null) a.processInbox(env);
+          if (env != null) a.processInbox(env, COMM_MODE);
         }
       }
 
