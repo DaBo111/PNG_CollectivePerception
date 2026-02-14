@@ -12,8 +12,10 @@ class GraphWindow extends PApplet {
   }
   
   void updateStats(float val, int correctOpinion) {
-    history.add(val);
-    if (history.size() > maxHistory) history.remove(0);
+    synchronized(history) {
+      history.add(val);
+      if (history.size() > maxHistory) history.remove(0);
+    }
     this.correctOp = correctOpinion;
     redraw(); // Only redraw when we get new data
   }
@@ -41,12 +43,17 @@ class GraphWindow extends PApplet {
   }
 
   void drawGraph() {
+    ArrayList<Float> historyCopy;
+    synchronized(history) {
+      historyCopy = new ArrayList<Float>(history);
+    }
+
     // Calc Min/Max for auto-zoom
     float minVal = 0.0;
     float maxVal = 1.0;
-    if (!history.isEmpty()) {
-       minVal = Collections.min(history);
-       maxVal = Collections.max(history);
+    if (!historyCopy.isEmpty()) {
+       minVal = Collections.min(historyCopy);
+       maxVal = Collections.max(historyCopy);
     }
     
     // Add padding to range
@@ -76,8 +83,8 @@ class GraphWindow extends PApplet {
     stroke(0, 0, 255);
     strokeWeight(1.5);
     beginShape();
-    for (int i = 0; i < history.size(); i++) {
-      float v = history.get(i);
+    for (int i = 0; i < historyCopy.size(); i++) {
+      float v = historyCopy.get(i);
       // Map value (yMin-yMax) to Y position (height-20 to 20)
       float y = map(v, yMin, yMax, height - 20, 20);
       // Map index to X position (50 to width-20)
@@ -92,7 +99,7 @@ class GraphWindow extends PApplet {
     textAlign(LEFT, TOP);
     
     // Recalculate or store currentVal locally if needed, but last history item is sufficient approximation for display
-    float displayVal = history.isEmpty() ? 0 : history.get(history.size()-1); 
+    float displayVal = historyCopy.isEmpty() ? 0 : historyCopy.get(historyCopy.size()-1); 
     
     // correctOp is now an instance variable updated via updateStats, so we use 'this.correctOp'
     text("Correct Opinion ("+this.correctOp+"): " + nf(displayVal * 100, 1, 1) + "%", 60, 25);

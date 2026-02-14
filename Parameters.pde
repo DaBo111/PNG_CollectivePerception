@@ -1,6 +1,6 @@
 // ===== Simulation Parameters =====
 // 1. Scale factor (1.0 = baseline size). Keeps density constant.
-float SCALE = 2.0; 
+float SCALE = 1.0; 
 
 // 2. Density multiplier (1.0 = baseline density). 
 // Higher value = more agents in same space.
@@ -32,7 +32,7 @@ static final int ENV_SPLIT      = 1; // Left side dominant (Vertical Split)
 static final int ENV_STRIPED    = 2; // Vertical stripes dominant
 static final int ENV_BLOCKS     = 3; // 2x2 Checkerboard (Off-diagonal blocks)
 
-int ENV_STRUCTURE = ENV_STRIPED; 
+int ENV_STRUCTURE = ENV_UNIFORM; 
 
 // ===== Display =====
 static final int DISPLAY_ALL = 0;
@@ -42,9 +42,9 @@ static final int DISPLAY_NONE = 2;
 int DISPLAY_MODE = DISPLAY_ALL;
 
 // ===== Logging =====
-final boolean LOGGING_ENABLED = true;
+final boolean LOGGING_ENABLED = false;
 final String LOG_FOLDER = "logs";
-String LOG_FILE_NAME = "simulation_data_striped.csv"; // Appends timestamp if you prefer unique files
+String LOG_FILE_NAME = "simulation_data_075disrupt.csv"; // Appends timestamp if you prefer unique files
 
 final float CELL_SIZE = 50;
 

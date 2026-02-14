@@ -1,7 +1,7 @@
 import java.util.concurrent.*;
 
 // ===== Experiment Globals =====
-boolean RUN_EXPERIMENT = true;
+boolean RUN_EXPERIMENT = false;
 ArrayList<RunConfig> experimentQueue = new ArrayList<RunConfig>();
 int currentRunIndex = 0;
 int currentSimFrame = 0;
@@ -34,7 +34,7 @@ UniqueWordGraphWindow uwgw;
 PrintWriter logger;
 
 void settings() {
-  size(2300, 2300); // Set to max needed for 5x scale to be safe (50 * 20 * sqrt(5))
+  size(int(GRID_COLS * CELL_SIZE), int(GRID_ROWS * CELL_SIZE));
   pixelDensity(1);
 }
 
