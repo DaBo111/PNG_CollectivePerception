@@ -139,11 +139,6 @@ class Agent {
     int targetOpinion = opinion;
     if (isDisruptor && DISRUPTOR_TYPE.equals("Opinion_disruptor")) {
         // Broadcast the non-dominant opinion (assuming dominant is opinion)
-        // Actually, request says "non-dominant option (in the opinion)"
-        // It likely means flipping their own opinion or broadcasting the opposite of what they believe?
-        // "broadcast the word ... or the opinion... corresponding to the non-dominant option"
-        // Since we don't know global "dominant" strictly here, assuming it means 
-        // broadcasting the opposite of their current opinion (subversion)
         targetOpinion = 1 - opinion;
     }
 
@@ -324,10 +319,8 @@ class Agent {
        else selectedOption = 1;
     } else {
        // If total weight is 0 or negative (due to bias?), original code would return/break.
-       // Original: "if (totalWeight == 0) return;"
        if (totalWeight == 0) return;
        // If totalWeight < 0 from negative bias, random() might behave oddly or throw error. 
-       // Assuming weights summed > 0 usually. If not, safe fallback.
        selectedOption = 0;
     }
 

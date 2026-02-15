@@ -44,7 +44,7 @@ int DISPLAY_MODE = DISPLAY_ALL;
 // ===== Logging =====
 final boolean LOGGING_ENABLED = false;
 final String LOG_FOLDER = "logs";
-String LOG_FILE_NAME = "simulation_data_075disrupt.csv"; // Appends timestamp if you prefer unique files
+String LOG_FILE_NAME = "simulation_data_075disrupt.csv";
 
 final float CELL_SIZE = 50;
 
