@@ -6,7 +6,7 @@ This project stress-tests the **Probabilistic Naming Game (PNG)** from my WIVACE
 - **Structured environments:** split, striped and blocks layouts (from the collective perception benchmark of Bartashevich & Mostaghim), next to the uniform layout used in the paper.
 - **Adversarial agents:** *disruptors* that swap their words for the dominant and the non-dominant option whenever they broadcast. They make up between 5% and 75% of the swarm.
 
-It is my course project for **Collective Intelligence** at Institut Polytechnique de Paris (2026).
+It is my course project for **CSC_5DA07_TP Collective Intelligence** at Institut Polytechnique de Paris (2026).
 
 📄 [Report](Collective_Intelligence_report.pdf) · 🖥️ [Slides](Emergent%20naming%20system%20in%20an%20unknown%20dynamic%20environment_%20Collective%20Perception%20scenario.pptx)
 
